@@ -11,7 +11,11 @@ envoyGateway:
         protocol: HTTP
         allowedRoutes:
           namespaces:
+{{- if .Values.jxRequirements.ingress.tls.enabled }}
+            from: Same
+{{- else }}
             from: All
+{{- end }}
 {{- if .Values.jxRequirements.ingress.tls.enabled }}
       - name: https
         port: 443
